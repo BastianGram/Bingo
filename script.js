@@ -5,9 +5,9 @@ let gameState = {
   availableNumbers: [],
   currentChallenge: null,
   indvidualChallengeChance: 0.2, // 20% chance of indivdual challenge
-  quickChallengeChance: 0.3, // 30-20 = 10 % chance of challenge
-  groupChallengeChance: 0.4, //40-30 = 10% chance of a group challenge
-  cheersChance: 0.5, // 50-40 = 10% chance of cheers
+  quickChallengeChance: 0.35, // 30-20 = 10 % chance of challenge
+  groupChallengeChance: 0.45, //40-30 = 10% chance of a group challenge
+  cheersChance: 0.55, // 50-40 = 10% chance of cheers
 };
 
 // Challenge list
@@ -19,6 +19,10 @@ const indivudalChallenges = [
   "Tid om at bunde en øl",
   "Antal sekunder du kan holde vejret",
   "Antal armbøjninger du kan lave på 30 sekunder",
+  "Summen af dine sidste 6 karakterer",
+  "Tid om at komme ud på stien",
+  "Antal genstande drukket i aften",
+  "Tag en tår af 4 forskellige drinks på under 30 sekunder for at få lov til at vælge et tal",
 ];
 const quickChallenges = [
   "Første til at åbne en ny øl og bunde den",
@@ -26,16 +30,20 @@ const quickChallenges = [
   "Første til at slå en 6'er",
   "Første til at tage et shot",
   "Første til at få en anden (rigtig person) til at tage telefonen",
-  "2 minutter til at finde det mest pinlige billede af en selv",
   "Første til at drikke noget uden alkohol i",
   "Første til at sige sang navnet",
   "Første til at sige navnet på kunstneren",
   "Første til at lave en kolbøtte",
+  "Første til at færdiggøre sin drink",
 ];
 const groupChallenges = [
+  "Buur skal slås med bæltet",
+  "Alle på 2 minutter skal finde det mest pinlige billede af sig selv, den med flest stemmer vælger et tal",
   "Alle skiftes til at tage en ølbong, den samlede tid er tallet",
   "Alle sig et tal (samtidig) fra 1-(90/antal spillere) læg dem sammen",
-  "Alle skriver et tal, den som skrevet det højeste tal skal tage det antal slurke og det er tallet. (Spillet fortsætter først når slurkene er taget (Øl=10, shot",
+  "Alle skriver et tal, den som skrevet det højeste tal skal tage det antal slurke og det er tallet. (Spillet fortsætter først når slurkene er taget (Øl=10, shot=4))",
+  "Alle skiftes til at tage en tår, den sidste som tager en tår får lov at vælge et tal",
+  "Alle åbner en ny øl, den som drikker anden mest får lov at vælge et tal",
 ];
 
 // DOM Elements
@@ -259,7 +267,7 @@ function draw() {
 
     document.querySelector(".challenge-input-group").classList.add("hidden");
   } else if (isGroupChallenge && gameState.players.length > 0) {
-    currentDraw.innerHTML = `<span class="draw-challenge">Group challenge!</span>`;
+    showGroupChallenge();
   } else if (isCheers && gameState.players.length > 0) {
     //Cheers
     cheers();
@@ -267,6 +275,40 @@ function draw() {
     // Draw a number
     drawNumber(isCheers);
   }
+}
+
+// Handle Group Challenge Display
+function showGroupChallenge() {
+  // Pick a random group challenge
+  const randomIndex = Math.floor(Math.random() * groupChallenges.length);
+  const randomChallenge = groupChallenges[randomIndex];
+
+  // Store current challenge in gameState
+  gameState.currentChallenge = {
+    type: "group",
+    challenge: randomChallenge,
+  };
+
+  // Update current draw
+  currentDraw.innerHTML = `<span class="draw-challenge">Group Challenge!</span>`;
+
+  // Show challenge section
+  challengeSection.classList.remove("hidden");
+
+  challengePlayer.textContent = "All Players";
+  challengeText.textContent = randomChallenge;
+
+  // Show input group for group number
+  document.querySelector(".challenge-input-group").classList.remove("hidden");
+
+  // Hide quick challenge button
+  showQuickChallengeBtn.classList.add("hidden");
+
+  // Clear previous input
+  challengeNumberInput.value = "";
+
+  // Hide draw button while challenge is active
+  drawBtn.style.display = "none";
 }
 
 function showQuickChallenge() {
