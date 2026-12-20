@@ -11,28 +11,25 @@
     <!-- Landing Page -->
     <div id="landing-page" class="page active">
       <div class="container">
-        <h1 class="logo">Bastian's Nytårs Bingo</h1>
-
-        <p class="subtitle">Set up your game</p>
+        <p class="eyebrow">Bastian's</p>
+        <h1 class="logo">Nytårs Bingo</h1>
+        <p class="subtitle">Draw numbers, take on challenges, skål.</p>
 
         <div class="setup-card">
           <div class="form-group">
-            <label for="player-count">Number of Players</label>
+            <label>Number of players</label>
             <div class="player-count-selector">
-              <button class="btn-count" id="decrease-players">−</button>
+              <button class="btn-count" id="decrease-players" aria-label="Fewer players">−</button>
               <span id="player-count-display">2</span>
-              <button class="btn-count" id="increase-players">+</button>
+              <button class="btn-count" id="increase-players" aria-label="More players">+</button>
             </div>
           </div>
 
           <div class="form-group">
-            <label>Player Names</label>
-
-            <div id="player-names-container">
-              <!-- Player name inputs will be generated here -->
-            </div>
+            <label>Player names</label>
+            <div id="player-names-container"></div>
           </div>
-          <button class="btn-primary" id="start-game">Start Game</button>
+          <button class="btn-primary" id="start-game">Start game</button>
         </div>
       </div>
     </div>
@@ -41,70 +38,81 @@
     <div id="game-page" class="page">
       <div class="game-container">
         <header class="game-header">
-          <h1 class="game-logo">BINGO</h1>
-          <button class="btn-secondary" id="new-game">New Game</button>
+          <h1 class="game-logo">Nytårs Bingo</h1>
+          <div class="header-right">
+            <span class="draw-count" title="Numbers drawn">
+              <span id="draw-count">0 / 90</span> drawn
+            </span>
+            <button class="btn-secondary" id="new-game">New game</button>
+          </div>
         </header>
-        <div class="game-content">
-          <!-- Draw Section -->
-          <div class="draw-section">
-            <div class="current-draw" id="current-draw">
-              <span class="draw-label">Press Draw</span>
-            </div>
 
-            <button class="btn-draw" id="draw-btn">Draw</button>
-          </div>
-
-          <!-- Challenge Section (hidden by default) -->
-          <div class="challenge-section hidden" id="challenge-section">
-            <div class="challenge-card">
-              <h2>Challenge!</h2>
-              <p class="challenge-player" id="challenge-player"></p>
-              <p class="challenge-text" id="challenge-text"></p>
-
-              <button class="btn-primary hidden" id="show-quick-challenge">
-                Show Quick Challenge
-              </button>
-              <p class="challenge-text hidden" id="quick-challenge-text"></p>
-              <div class="challenge-input-group">
-                <input
-                  type="number"
-                  id="challenge-number"
-                  min="1"
-                  max="90"
-                  placeholder="Enter number (1-90)"
-                />
-
-                <button class="btn-primary" id="submit-challenge">
-                  Add Number
-                </button>
+        <div class="game-layout">
+          <!-- Left: what is happening now -->
+          <section class="stage">
+            <div class="draw-section">
+              <div class="draw-ball ball-idle" id="draw-ball">
+                <span class="ball-small">Press Draw</span>
               </div>
-
-              <button class="btn-secondary" id="skip-challenge">
-                Skip Challenge
-              </button>
+              <button class="btn-draw" id="draw-btn">Draw</button>
+              <p class="key-hint">or press Space</p>
             </div>
-          </div>
 
-          <!-- Number Board -->
-          <div class="number-board" id="number-board">
-            <!-- Numbers 1-90 will be generated here -->
-          </div>
+            <div class="challenge-section hidden" id="challenge-section">
+              <div class="challenge-card">
+                <span class="challenge-badge" id="challenge-badge"></span>
+                <p class="challenge-player" id="challenge-player"></p>
+                <p class="challenge-text" id="challenge-text"></p>
 
-          <!-- Drawn Numbers History -->
-          <div class="drawn-history">
-            <h3>Drawn Numbers</h3>
-            <div class="drawn-numbers" id="drawn-numbers">
-              <!-- Drawn numbers will appear here -->
+                <div class="timer hidden" id="timer">
+                  <div class="timer-face" aria-hidden="true">
+                    <span class="timer-dot"></span><span class="timer-dot"></span><span class="timer-dot"></span>
+                  </div>
+                  <p class="timer-result hidden" id="timer-result" role="status"></p>
+                  <p class="timer-label" id="timer-label"></p>
+                  <div class="timer-buttons">
+                    <button class="btn-timer" id="timer-start">⏱ Start timer</button>
+                    <button class="btn-timer btn-stop hidden" id="timer-stop">■ Stop</button>
+                    <button class="btn-timer btn-use hidden" id="timer-use"></button>
+                  </div>
+                </div>
+
+                <button class="btn-primary btn-reveal hidden" id="show-quick-challenge">
+                  Reveal quick challenge
+                </button>
+                <p class="challenge-text quick-reveal hidden" id="quick-challenge-text"></p>
+
+                <p class="challenge-hint hidden" id="challenge-hint">
+                  Winner: tap a free number on the board, or type it here
+                </p>
+                <div class="challenge-input-group" id="challenge-input-group">
+                  <input type="number" id="challenge-number" min="1" max="90" placeholder="1–90" />
+                  <button class="btn-primary" id="submit-challenge">Add number</button>
+                </div>
+                <p class="challenge-error hidden" id="challenge-error" role="alert"></p>
+
+                <div class="challenge-actions">
+                  <button class="btn-secondary btn-reroll hidden" id="reroll-challenge">🔄 Draw another challenge</button>
+                  <button class="btn-link" id="skip-challenge">Skip challenge</button>
+                </div>
+              </div>
             </div>
-          </div>
 
-          <!-- Players Section -->
-          <div class="players-section">
-            <h3>Players</h3>
-            <div class="players-list" id="players-list">
-              <!-- Players will be listed here -->
+            <div class="panel players-section">
+              <h3>Players <span class="panel-note">✓ = had their individual challenge</span></h3>
+              <div class="players-list" id="players-list"></div>
             </div>
-          </div>
+          </section>
+
+          <!-- Right: the board -->
+          <section class="board-area">
+            <div class="number-board" id="number-board"></div>
+
+            <div class="panel drawn-history">
+              <h3>Drawn numbers <span class="panel-note">newest first</span></h3>
+              <div class="drawn-numbers" id="drawn-numbers"></div>
+            </div>
+          </section>
         </div>
       </div>
     </div>
