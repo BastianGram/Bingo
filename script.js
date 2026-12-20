@@ -29,51 +29,37 @@ const categoryCards = {
 const indivudalChallenges = [
   "Procent i din drink er tallet",
   "Længden på din fod er tallet",
-  "Tiden du kan være i et opkald og kun sige 2 unikke ord er tallet",
-  "Hvor længe kan du stå på et ben med lukkede øjne",
-  "Tid om at bunde en øl",
-  "Antal sekunder du kan holde vejret",
-  "Antal armbøjninger du kan lave på 30 sekunder",
-  "Luk øjnene og sig stop når du tror der er gået 60 sekunder. Det rigtige antal sekunder er tallet",
-  "Tid om at komme udenfor og tilbage igen",
-  "Antal genstande drukket i aften",
-  "Tag en tår af 4 forskellige drinks på under 30 sekunder for at få lov til at vælge et tal",
-  "Nyn sange i 1 minut. Antal sange de andre gætter × 10 er tallet",
-  "Antal sekunder du kan tale om et emne de andre vælger uden at sige 'øh'",
-  "Antal gange du kan klappe i hænderne på 10 sekunder",
-  "Antal dyr du kan nævne på 30 sekunder × 3",
-  "Antal ord der starter med B du kan sige på 20 sekunder × 3",
-  "Antal sekunder du kan stirre en anden spiller i øjnene uden at grine (de andre vælger hvem)",
-  "Antal sekunder du kan balancere en tom flaske eller dåse på hovedet",
-  "Antal sekunder det tager dig at sige alfabetet baglæns",
-  "Lav pantomime af et ord de andre vælger. Antal sekunder før nogen gætter det er tallet",
-  "Byg det højeste tårn af ting fra bordet på 1 minut. Højden i cm er tallet",
-  "Kast en kapsel eller mønt op og grib den. Antal greb i træk × 5 er tallet",
-  "Antal sekunder du kan synge en sang de andre vælger uden at stoppe",
-  "Lav en dyrelyd, de andre gætter dyret. Antal sekunder før nogen gætter det er tallet",
-  "Drik din drink uden at bruge hænderne. Tiden i sekunder er tallet",
-  "Antal slurke det tager dig at tømme din drink × 5",
+  "Ring til en og sig kun 2 forskellige ord. Klarer du mere end 30 sekunder, vælger du tallet, ellers tag 3 tårer",
+  "Stå på et ben med lukkede øjne. Klarer du mere end 20 sekunder, vælger du tallet, ellers tag 3 tårer",
+  "Bund en øl. Klarer du det på under 10 sekunder, vælger du tallet, ellers tag 3 tårer",
+  "Hold vejret. Klarer du mere end 45 sekunder, vælger du tallet, ellers tag 3 tårer",
+  "Lav mere end 15 armbøjninger på 30 sekunder, så vælger du tallet, ellers tag 3 tårer",
+  "Tag en tår af 4 forskellige drinks på under 10 sekunder for at få lov til at vælge et tal",
+  "Nyn sange i 1 minut. Hvis de andre gætter mere end 5 sange må du vælge tallet, ellers tag 3 tårer",
+  "Nævn mere end 15 dyr på 30 sekunder, så vælger du tallet, ellers tag 3 tårer",
+  "Sig mere end 10 ord der starter med B på 20 sekunder, så vælger du tallet, ellers tag 3 tårer",
+  "Balancer en tom flaske eller dåse på hovedet. Klarer du mere end 10 sekunder, vælger du tallet, ellers tag 3 tårer",
+  "Sig alfabetet baglæns. Klarer du det på under 30 sekunder, vælger du tallet, ellers tag 3 tårer",
+  "Byg et tårn af ting fra bordet på 1 minut. Er det højere end 50 cm, vælger du tallet, ellers tag 3 tårer",
+  "Syng en sang de andre vælger. Klarer du mere end 20 sekunder uden at stoppe, vælger du tallet, ellers tag 3 tårer",
+  "Drik din drink uden at bruge hænderne. Klarer du det på under 30 sekunder, vælger du tallet, ellers tag 3 tårer",
+  "Tøm din drink på højst 3 slurke, så vælger du tallet, ellers tag 3 tårer",
   "Tag en tår af en anden spillers drink med lukkede øjne og gæt hvad det er. Rigtigt: vælg et tal. Forkert: drik 3 tårer og spring over",
-  "Kast en kapsel eller mønt i en anden spillers glas. Antal forsøg × 5 er tallet, og ejeren af glasset drikker når du rammer",
-  "Sig 'fem flade flødeboller på et fladt fad' 5 gange hurtigt og tag en tår for hver fejl. Tiden i sekunder er tallet",
-  "Tag en tår hver gang du griner, mens de andre prøver at få dig til at grine i 30 sekunder. Antal sekunder uden grin × 3 er tallet",
 ];
 const quickChallenges = [
   "Første til at åbne en ny øl og bunde den",
   "Første til at hente en drink fra et andet rum og drikke den",
-  "Første til at slå en 6'er (brug en terning-app hvis I ikke har en terning)",
   "Første til at tage et shot",
   "Første til at få en anden (rigtig person) til at tage telefonen",
   "Første til at drikke noget uden alkohol i",
   "Første til at sige sang navnet",
   "Første til at sige navnet på kunstneren",
-  "Første til at lave en kolbøtte",
   "Første til at færdiggøre sin drink",
-  "Første til at give alle de andre spillere en high five",
-  "Første til at skåle med alle de andre spillere",
+  "Første til at give 5 andre spillere en high five",
+  "Første til at skåle 5 andre spillere",
   "Første til at finde noget rødt og holde det op",
   "Første til at stå op på en stol",
-  "Første til at tage begge sko af og på igen",
+  "Første til at tage begge sko af løfte dem over hovedetog på igen",
   "Første til at finde noget med et tal på og holde det op",
   "Første til at tage en selfie med alle spillerne i billedet",
   "Første til at ligge fladt på gulvet",
@@ -81,41 +67,33 @@ const quickChallenges = [
   "Første til at røre en væg i et andet rum og komme tilbage",
   "Første til at synge et (helt) omkvæd højt",
   "Første til at balancere en ske på næsen",
-  "Første til at løfte sit glas over hovedet. Den sidste drikker 3 tårer",
+  "Første til tømme og løfte sit glas over hovedet. Den sidste drikker 3 tårer",
   "Første til at bytte drink med en anden spiller og tage en tår",
   "Første til at tage en tår uden at bruge hænderne",
-  "Første til at fylde en anden spillers glas op",
   "Første til at skåle og sige skål på 3 forskellige sprog",
-  "Første til at blande en drink til en anden spiller, som så skal drikke den",
 ];
 const groupChallenges = [
   "Alle peger samtidig på den der har været sjovest i aften, den med flest stemmer vælger et tal",
   "Alle på 2 minutter skal finde det mest pinlige billede af sig selv, den med flest stemmer vælger et tal",
-  "Alle skiftes til at bunde en drink, den samlede tid er tallet",
-  "Alle sig et tal (samtidig) fra 1-(90/antal spillere) læg dem sammen",
-  "Alle skriver et tal, den som skrevet det højeste tal skal tage det antal slurke og det er tallet. (Spillet fortsætter først når slurkene er taget (Øl=10, shot=4))",
-  "Alle skiftes til at tage en tår, den sidste som tager en tår får lov at vælge et tal",
+  "Alle skiftes til at bunde en drink, og {spiller} starter. Den samlede tid er tallet",
+  "Alle skriver et tal, den som skrevet det højeste tal skal tage det antal slurke og får lov at vælge tallet. (Spillet fortsætter først når slurkene er taget (Øl=10, shot=4))",
+  "Alle skiftes til at tage en tår, og {spiller} starter. Den sidste som tager en tår får lov at vælge et tal",
   "Alle åbner en ny øl, den som drikker anden mest får lov at vælge et tal",
   "Sten, saks, papir-turnering. Vinderen vælger et tal",
-  "Gæt tallet: én spiller tænker på et tal fra 1-90, de andre gætter på skift og får at vide 'højere' eller 'lavere'. Hvert forkert gæt koster en tår, den til at gætte tallet vælger et tal",
+  "Gæt tallet: {spiller} tænker på et tal fra 1-90, de andre gætter på skift og får at vide 'højere' eller 'lavere'. Hvert forkert gæt koster en tår, den til at gætte tallet vælger et tal",
   "Alle står på et ben. Den sidste der står vælger et tal",
   "Alle holder vejret samtidig. Den sidste der trækker vejret vælger et tal",
-  "Stirrekonkurrence i par, vinderne mødes til der er én tilbage. Vinderen vælger et tal",
-  "Tæl på skift op fra 1, men sig 'bum' i stedet for tal med 7 eller som kan deles med 7. Den der fejler drikker, og tallet I nåede til er tallet",
-  "Ord-kæde: på skift siger alle et ord der starter med sidste bogstav i det forrige. Den der går i stå drikker, den der sagde det sidste ord vælger et tal",
-  "Kategori-runde: den første vælger en kategori (fx bilmærker) og alle nævner noget på skift. Den der går i stå drikker, den sidste vælger et tal",
-  "Alle nævner på skift en sang med et tal i titlen. Den der går i stå drikker, den sidste vælger et tal",
-  "Mest sandsynligt: én spiller spørger 'hvem er mest sandsynligt til…', og alle peger på 3. Den med flest stemmer drikker 3 tårer, den der spurgte vælger et tal",
-  "Skål-kæde: alle skåler med alle, én efter én, og tager en tår hver gang. Tiden i sekunder er tallet (over 90: den første vælger)",
-  "Rim-runde: på skift siger alle et ord der rimer på 'skål'. Den der går i stå drikker 3 tårer, den sidste tilbage vælger et tal",
-  "Alle laver hemmeligt et bud i tåre den der byder højst skal drikek så meget og får lov at vælge tallet (shot = 5, genstand = 10)",
-  "Auktion: der bydes åbent på skift i tårer om retten til at vælge tallet. Man kan hæve eller stå af. Vinderen drikker sit bud og vælger tallet (shot = 5, genstand = 10)",
-  "Dobbelt eller kvit: den yngste starter med at byde 2 tårer om retten til at vælge tallet. På skift kan man doble buddet eller stå af. Den sidste tilbage drikker buddet og vælger tallet",
+  "Ord-kæde: {spiller} starter, og på skift siger alle et ord der starter med sidste bogstav i det forrige. Den der går i stå drikker, den der sagde det sidste ord vælger et tal",
+  "Kategori-runde: {spiller} vælger en kategori (fx bilmærker) og starter, og så nævner alle noget på skift. Den der går i stå drikker, den sidste vælger et tal",
+  "Alle nævner på skift en sang med et tal i titlen, og {spiller} starter. Den der går i stå drikker, den sidste vælger et tal",
+  "Skål-kæde: {spiller} starter, og alle skåler med alle, én efter én, og tager en tår hver gang. Tiden i sekunder er tallet (over 90: {spiller} vælger)",
+  "Rim-runde: {spiller} starter, og på skift siger alle et ord der rimer på 'skål'. Den der går i stå drikker 3 tårer, den sidste tilbage vælger et tal",
+  "Alle laver hemmeligt et bud i tåre den der byder højst skal drikke så meget og får lov at vælge tallet (shot = 5, genstand = 10)",
+  "Dobbelt eller kvit: {spiller} starter med at byde 2 tårer om retten til at vælge tallet. På skift kan man doble buddet eller stå af. Den sidste tilbage drikker buddet og vælger tallet",
   "Alle byder hemmeligt 1-10 tårer. Den med det laveste bud som ingen andre har valgt vælger tallet. Alle andre drikker deres bud",
   "Alle byder hemmeligt i tårer. Den der byder højest vælger tallet, men den der byder lavest skal drikke det højeste bud",
-  "Alle satser hemmeligt 1-5 tårer og gætter plat eller krone. Slå plat og krone (fx på telefonen). Dem der tog fejl drikker deres indsats, og vinderen med den højeste indsats vælger tallet",
-  "Alle skriver hemmeligt et tal fra 1-90. Det bud der er tættest på gennemsnittet af alle bud vælger tallet. Den der er længst fra drikker 5 tårer",
-  "Byd på dig selv: sig hvor mange tårer du kan drikke på 10 sekunder. De andre kan byde over. Den der byder højest skal klare det. Lykkes det, vælger de tallet. Ellers drikker de buddet igen",
+  "Alle satser hemmeligt 1-5 tårer og gætter plat eller krone. {spiller} slår plat og krone (fx på telefonen). Dem der tog fejl drikker deres indsats, og vinderen med den højeste indsats vælger tallet",
+  "Byd på dig selv: {spiller} starter med at sige hvor mange tårer de kan drikke på 10 sekunder. De andre kan byde over. Den der byder højest skal klare det. Lykkes det, vælger de tallet. Ellers drikker de buddet igen",
   "Alle vælger hemmeligt et tal fra 1-90 og viser det samtidig. Det næstlaveste tal bliver tallet, og alle andre end den der valgte det drikker en tår",
   "Alle vælger hemmeligt et tal fra 1-90 og viser det samtidig. Det næsthøjeste tal bliver tallet, og alle andre end den der valgte det drikker en tår",
   "Alle vælger hemmeligt et tal fra 1-90 og viser det samtidig. Tallet tættest på 45 bliver tallet, og den der er længst fra drikker 3 tårer",
@@ -373,6 +351,7 @@ function startGame() {
   gameState.patternStep = 0;
   gameState.lastChallengeType = null;
   gameState.individualDone = new Set();
+  gameState.lastChallengedPlayer = null;
 
   updatePlayersDisplay();
   resetNumberBoard();
@@ -613,6 +592,7 @@ function stopTimer(finished) {
   timerLabel.textContent = "";
   // Offer the time as the number, when it can be used
   if (
+    gameState.currentChallenge.type === "group" &&
     n >= 1 &&
     n <= 90 &&
     !gameState.drawnNumbers.includes(n) &&
@@ -722,6 +702,7 @@ function showIndividualChallenge() {
   );
   const player = gameState.players[playerIndex];
   const challenge = drawFromDeck("individual", indivudalChallenges);
+  gameState.lastChallengedPlayer = player;
 
   gameState.currentChallenge = {
     type: "individual",
@@ -750,10 +731,22 @@ function showGroupChallenge() {
   showChallengeCard({
     kind: "group",
     player: "All players",
-    text: challenge,
+    text: fillPlayer(challenge),
     needsNumber: true,
     quick: false,
   });
+}
+
+// Group challenges that need someone to start write {spiller} in the text.
+// The game fills in the last player who had an individual challenge (or a
+// random player if nobody has had one yet).
+function fillPlayer(text) {
+  if (!text.includes("{spiller}")) return text;
+  if (!gameState.lastChallengedPlayer) {
+    const i = Math.floor(Math.random() * gameState.players.length);
+    gameState.lastChallengedPlayer = gameState.players[i];
+  }
+  return text.replaceAll("{spiller}", gameState.lastChallengedPlayer);
 }
 
 // Quick challenge: hidden until someone presses the button, then everyone races
@@ -805,9 +798,10 @@ function rerollChallenge() {
     restartAnimation(quickChallengeText, "swap");
   } else {
     c.challenge = next;
-    challengeText.textContent = next;
+    const text = c.type === "group" ? fillPlayer(next) : next;
+    challengeText.textContent = text;
     restartAnimation(challengeText, "swap");
-    setupTimer(next);
+    setupTimer(text);
   }
 }
 
