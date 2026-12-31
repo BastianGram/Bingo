@@ -25,6 +25,9 @@ const categoryCards = {
   cheers: 2,
 };
 
+// The most players a game can have
+const maxPlayers = 20;
+
 // Challenge list
 const indivudalChallenges = [
   "Procent i din drink er tallet",
@@ -131,9 +134,11 @@ function buildCategoryDeck() {
   gameState.categoryDecksBuilt++;
 
   // Lay the cards out one at a time, never putting the same type next to
-  // itself unless there is no other choice (e.g. a very big group)
+  // itself unless there is no other choice. In a big group there are too many
+  // individual cards for that, so they are spread out in short, even runs
   const order = [];
   let previous = gameState.lastChallengeType;
+  let run = 0; // how many of the same type we have just laid in a row
   let left = Object.values(counts).reduce((a, b) => a + b, 0);
   while (left > 0) {
     const types = Object.keys(counts).filter((t) => counts[t] > 0);
@@ -141,8 +146,10 @@ function buildCategoryDeck() {
     let choices = types.filter((t) => t !== previous);
     if (choices.length === 0) choices = types;
     // If one type would otherwise get stuck at the end, play it now
-    if (counts[biggest] > Math.ceil(left / 2) - 1 && biggest !== previous) {
-      choices = [biggest];
+    if (counts[biggest] > Math.ceil(left / 2) - 1) {
+      const others = left - counts[biggest];
+      const longestRun = Math.ceil((counts[biggest] + run) / (others + 1));
+      if (biggest !== previous || run < longestRun) choices = [biggest];
     }
     // Random pick among the choices, weighted by how many cards are left
     const total = choices.reduce((a, t) => a + counts[t], 0);
@@ -158,6 +165,7 @@ function buildCategoryDeck() {
     order.push(pick);
     counts[pick]--;
     left--;
+    run = pick === previous ? run + 1 : 1;
     previous = pick;
   }
   return order.reverse(); // cards are taken from the end
@@ -294,7 +302,7 @@ function bindEvents() {
 }
 
 function setPlayerCount(count) {
-  if (count < 1 || count > 10) return;
+  if (count < 1 || count > maxPlayers) return;
   // Keep the names already typed
   const names = [...playerNamesContainer.querySelectorAll("input")].map(
     (i) => i.value,
@@ -317,7 +325,7 @@ function updatePlayerInputs(names = []) {
     playerNamesContainer.appendChild(input);
   }
   decreasePlayersBtn.disabled = playerCount <= 1;
-  increasePlayersBtn.disabled = playerCount >= 10;
+  increasePlayersBtn.disabled = playerCount >= maxPlayers;
 }
 
 // Generate Number Board (1-90)
