@@ -88,17 +88,13 @@ input:focus-visible {
   font-size: clamp(2.6rem, 9vw, 4rem);
   font-weight: 800;
   line-height: 1.05;
-  margin: 6px 0 10px;
+  margin: 6px 0 32px;
   background: linear-gradient(180deg, #fff3c9 0%, var(--gold) 60%, var(--gold-2) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-.subtitle {
-  color: var(--muted);
-  margin-bottom: 32px;
-}
 
 .setup-card {
   background: var(--panel);
